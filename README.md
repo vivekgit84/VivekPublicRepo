@@ -8,8 +8,3 @@ This repository contains useful information and resources about low-level ARM co
 - Memory barriers
 - Interrupt handling
 - Exception handling
-
-## Resources
-
-- `ARMInterruptExceptionWorkflow.pdf`
-- `CheatSheet-InterruptExceptionARMONX-BSP.pdf`
