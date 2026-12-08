@@ -1,2 +1,3 @@
 # VivekRepo
-Useful Information
+
+Useful information and resources.
