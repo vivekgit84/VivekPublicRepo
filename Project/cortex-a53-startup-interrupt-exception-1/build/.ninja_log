@@ -1,0 +1,16 @@
+# ninja log v7
+16	41	8186140621550239	clean	a4310d5b3a2d6aaf
+39	227	8186142064634315	CMakeFiles/kernel.dir/startup/vectors.S.obj	67c2c4aed8b64475
+27	244	8186142064516944	CMakeFiles/kernel.dir/startup/startup.S.obj	377fe7ba39dd89cd
+51	326	8186142064746750	CMakeFiles/kernel.dir/startup/exception_entry.S.obj	111e6f2a9094f307
+62	360	8186142064877554	CMakeFiles/kernel.dir/application/timer_handler.cpp.obj	9f73e67d0d78c555
+92	363	8186142065161374	CMakeFiles/kernel.dir/arch/exception_handlers.cpp.obj	e915174a47aeee25
+19	372	8186142064433307	CMakeFiles/kernel.dir/main.cpp.obj	e39279b020b231d3
+76	405	8186142064957785	CMakeFiles/kernel.dir/arch/exception_manager.cpp.obj	7de67697ecdf6915
+105	424	8186142065293181	CMakeFiles/kernel.dir/interrupts/interrupt_controller.cpp.obj	591193efad33e4ac
+121	462	8186142065452456	CMakeFiles/kernel.dir/gic/gic_distributor.cpp.obj	1ec995c04ccfdd39
+165	465	8186142065914576	CMakeFiles/kernel.dir/timer/generic_timer.cpp.obj	a9e1cd70f064c0ea
+150	468	8186142065739728	CMakeFiles/kernel.dir/gic/gic_driver.cpp.obj	3af3a3b7cc70fd09
+137	470	8186142065605270	CMakeFiles/kernel.dir/gic/gic_cpu_interface.cpp.obj	d844e505f1fc16d4
+471	604	8186142068951127	kernel.elf	9061104fd8773600
+41	77	8186142302731085	clean	a4310d5b3a2d6aaf
