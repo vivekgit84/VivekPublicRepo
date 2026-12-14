@@ -22,26 +22,19 @@ The completed interrupt path is:
 
 ```text
 Generic Timer PPI
-  |
-  v
+  
 GIC Distributor
-  |
-  v
+  
 GIC CPU Interface
-  |
-  v
+  
 Current EL IRQ vector
-  |
-  v
+  
 exception_entry.S
-  |
-  v
+  
 ExceptionManager_HandleIrq()
-  |
-  v
+  
 InterruptController::Dispatch()
-  |
-  v
+  
 TimerHandler()
 ```
 
@@ -256,26 +249,19 @@ target_link_options(
 
 ```text
 RESET
-  |
-  v
+
 _start
-  |
-  v
+  
 Initialize SP from __stack_top
-  |
-  v
+  
 Load and install VBAR_EL1
-  |
-  v
+  
 Initialize GIC and register timer handler
-  |
-  v
+  
 main()
-  |
-  v
+  
 Start periodic timer
-  |
-  v
+  
 WFI loop
 ```
 
@@ -741,18 +727,17 @@ build/
 The implementation is complete when:
 
 ```text
-✅ startup.S initializes SP and installs VBAR_EL1
-✅ vectors.S routes the Current EL IRQ vector
-✅ exception_entry.S saves scratch registers and returns with ERET
-✅ GicRegister definitions use the correct MMIO offsets
-✅ GicDistributor initializes and enables interrupts
-✅ GicCpuInterface initializes and handles IAR/EOIR
-✅ GicDriver provides the interrupt abstraction
-✅ InterruptController dispatches registered handlers
-✅ GenericTimer programs CNTP_TVAL_EL0 and CNTP_CTL_EL0
-✅ TimerHandler increments g_timerTicks
-✅ Timer PPI 30 reaches the IRQ exception path
-✅ kernel.elf builds successfully
+startup.S initializes SP and installs VBAR_EL1
+vectors.S routes the Current EL IRQ vector exception_entry.S saves scratch registers and returns with ERET
+GicRegister definitions use the correct MMIO offsets
+GicDistributor initializes and enables interrupts
+GicCpuInterface initializes and handles IAR/EOIR
+GicDriver provides the interrupt abstraction
+InterruptController dispatches registered handlers
+GenericTimer programs CNTP_TVAL_EL0 and CNTP_CTL_EL0
+TimerHandler increments g_timerTicks
+Timer PPI 30 reaches the IRQ exception path
+kernel.elf builds successfully
 ```
 
 ---
