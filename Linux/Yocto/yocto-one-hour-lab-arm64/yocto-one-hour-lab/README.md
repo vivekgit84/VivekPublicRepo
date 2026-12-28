@@ -39,6 +39,56 @@ Windows host
 > hardware emulator. It is suitable for learning cross-compilation, kernel booting,
 > root filesystems, and application integration.
 
+## 0. Prepare Windows and install WSL2
+
+This project builds the Linux image inside Ubuntu running under WSL2. QEMU will then
+run the generated ARM64 image from that Ubuntu environment.
+
+### 0.1 Install WSL2 and Ubuntu 24.04
+
+On Windows 10 (supported recent versions) or Windows 11:
+
+1. Open **PowerShell as Administrator**.
+2. Install WSL and Ubuntu 24.04:
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+3. Restart Windows if prompted.
+4. Launch **Ubuntu 24.04 LTS** from the Start menu. On first launch, create your
+   Linux username and password.
+5. In PowerShell, verify that Ubuntu is using WSL version 2:
+
+```powershell
+wsl --status
+wsl --list --verbose
+```
+
+The Ubuntu distribution should show `VERSION 2`. If it shows version 1, run:
+
+```powershell
+wsl --set-version Ubuntu-24.04 2
+wsl --set-default-version 2
+```
+
+If WSL is already installed, update it with:
+
+```powershell
+wsl --update
+```
+
+### 0.2 Update Ubuntu
+
+Open the Ubuntu terminal and run:
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+Use the Ubuntu terminal for the remaining Linux and Yocto commands in this guide.
+
 ## 1. Host dependencies
 
 In Ubuntu 24.04:
@@ -259,7 +309,8 @@ The source code and recipe do not need ARM-specific changes for this simple Hell
 - **Locale error:** generate `en_US.UTF-8`, reopen Ubuntu, and initialize the build environment again.
 - **Wrong target:** check `MACHINE = "qemuarm64"` in `build/conf/local.conf`.
 - **Layer not found:** check `~/yocto/meta-hello/conf/layer.conf`, then run `bitbake-layers add-layer ~/yocto/meta-hello`.
-- **QEMU command not found:** install `qemu-system-arm qemu-utils` in Ubuntu.
+- **QEMU command not found:** install `qemu-system-arm qemu-utils` in Ubuntu, then verify `qemu-system-aarch64 --version`.
+- **Trying to emulate a physical board (for example, a Raspberry Pi):** `qemuarm64` is not that board's model. Select a Yocto machine and QEMU machine model that are actually supported for the board; board peripherals, firmware, and boot flow may not all be emulated.
 - **QEMU boot failure:** check that the build completed and inspect `tmp/deploy/images/qemuarm64/`.
 
 ## Official references
