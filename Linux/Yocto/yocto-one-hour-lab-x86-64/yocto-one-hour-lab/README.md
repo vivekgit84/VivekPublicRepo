@@ -52,6 +52,68 @@ Build/download time is machine-dependent and may exceed the time boxes.
 
 ---
 
+## 0. Prepare Windows and install WSL2
+
+This lab uses Ubuntu as the Yocto build host. If you are using Windows, run Ubuntu
+inside WSL2, then build and run the x86-64 QEMU target from the Ubuntu terminal.
+
+### 0.1 Install WSL2 and Ubuntu 24.04
+
+On Windows 10 (supported recent versions) or Windows 11:
+
+1. Open **PowerShell as Administrator**.
+2. Install WSL and Ubuntu 24.04:
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+3. Restart Windows if prompted.
+4. Launch **Ubuntu 24.04 LTS** from the Start menu. On first launch, create your
+   Linux username and password.
+5. In PowerShell, verify the WSL and distribution versions:
+
+```powershell
+wsl --status
+wsl --list --verbose
+```
+
+Ubuntu should show `VERSION 2`. If it shows version 1, run:
+
+```powershell
+wsl --set-version Ubuntu-24.04 2
+wsl --set-default-version 2
+```
+
+If WSL is already installed, update it with:
+
+```powershell
+wsl --update
+```
+
+### 0.2 Update Ubuntu
+
+Open the Ubuntu terminal and run:
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+Use the Ubuntu terminal for all remaining Linux and Yocto commands in this guide.
+
+### 0.3 Keep the project in the Linux filesystem
+
+Store the Yocto project under your Ubuntu home directory, for example:
+
+```text
+/home/<linux-user>/yocto-lab/
+```
+
+Avoid placing the build tree under `/mnt/c`; using the WSL2 Linux filesystem generally
+provides better build performance. Aim for at least 50 GB free disk space; more is
+helpful for downloads, build output, and shared-state cache.
+
 ## 1. Install host packages
 
 On Ubuntu:
@@ -273,8 +335,13 @@ the important pieces:
 - **Recipe not found**: check the recipe path is
   `meta-hello/recipes-demo/hello/hello_1.0.bb`.
 - **Disk space errors**: free disk space; Yocto uses large download and build directories.
+- **QEMU command not found**: install `qemu-system-x86` in Ubuntu and verify
+  `qemu-system-x86_64 --version`.
 - **QEMU does not start**: confirm the image build completed and inspect
-  `tmp/deploy/images/qemux86-64/`; install the QEMU packages required by your host if needed.
+  `tmp/deploy/images/qemux86-64/`; check the QEMU console output for the reported error.
+- **Expecting a specific physical board**: `qemux86-64` is a generic x86-64 QEMU
+  machine, not an emulator for a particular PC or embedded board. A different board
+  requires a supported QEMU machine model and a compatible Yocto `MACHINE` configuration.
 
 ## After the one-hour lab
 
