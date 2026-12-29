@@ -39,7 +39,7 @@ Windows host
 > hardware emulator. It is suitable for learning cross-compilation, kernel booting,
 > root filesystems, and application integration.
 
-## prerequisites: ./yocto-one-hour-lab-arm64/yocto-one-hour-lab/yocto_windows_wsl2_prerequisites.pdf
+## Prerequisites: [Windows WSL2 prerequisites](../../yocto_windows_wsl2_prerequisites.pdf)
 
 ## 0. Prepare Windows and install WSL2
 
