@@ -1,0 +1,11 @@
+[Unit]
+Description=Yocto Hello Demo Application
+After=basic.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/hello
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
