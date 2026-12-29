@@ -4,7 +4,7 @@ This example is designed for **Yocto Project Scarthgap (5.0 LTS)** and a
 `qemuarm64` learning build. It adds a small C application to a Yocto image and
 enables a systemd service so the application starts automatically at boot.
 
-## Prerequisites: [Windows WSL2 prerequisites](../../yocto_windows_wsl2_prerequisites.pdf)
+## Prerequisites: [Windows WSL2 prerequisites](../yocto_windows_wsl2_prerequisites.pdf)
 
 ## 1. Project contents
 
