@@ -52,6 +52,8 @@ Build/download time is machine-dependent and may exceed the time boxes.
 
 ---
 
+## Prerequisites: [Windows WSL2 prerequisites](../../yocto_windows_wsl2_prerequisites.pdf)
+
 ## 0. Prepare Windows and install WSL2
 
 This lab uses Ubuntu as the Yocto build host. If you are using Windows, run Ubuntu
